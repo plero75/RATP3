@@ -1,0 +1,5 @@
+{
+  "name": "NEW VHP Live Dashboard",
+  "description": "A live dashboard displaying real-time transport, weather, news, and other information for Paris-Vincennes, built with React and Tailwind CSS.",
+  "requestFramePermissions": []
+}

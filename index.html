@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VHP Live Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-body: 'Roboto', sans-serif;
+            --font-display: 'Roboto Condensed', sans-serif;
+            --bg-color: #0A0F1A;
+            --card-bg-color: #121A2A;
+            --border-color: rgba(58, 134, 255, 0.2);
+            --primary-color: #60A5FA;
+            --green-ok: #28a745;
+        }
+        html {
+             font-size: 16px;
+        }
+        body {
+            max-width: 1920px;
+            max-height: 1080px;
+            margin: 0 auto;
+            overflow: hidden;
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: #e0e1dd;
+        }
+        @media (orientation: portrait) {
+            html { font-size: 15px; }
+            body {
+                max-width: 1080px;
+                max-height: 1920px;
+            }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        /* Landscape Layout (1920x1080) - matches screenshot */
+        @media (orientation: landscape) {
+            .dashboard-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(12, 1fr);
+                grid-template-areas:
+                    "rer bus-j bus-h quick"
+                    "rer bus-j bus-h quick"
+                    "rer bus-j bus-h quick"
+                    "rer bus-j bus-h quick"
+                    "rer bus-j bus-h quick"
+                    "rer bus-j bus-h news"
+                    "rer bus-b pmu   news"
+                    "rer bus-b pmu   news"
+                    "rer bus-b pmu   news"
+                    "rer bus-b pmu   news"
+                    "rer bus-b pmu   news"
+                    "rer bus-b pmu   news";
+            }
+        }
+
+        /* Portrait Layout (1080x1920) - new balanced layout */
+        @media (orientation: portrait) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto; /* Let rows size based on content */
+                grid-auto-flow: dense;
+                grid-template-areas:
+                    "rer rer"
+                    "bus-j bus-h"
+                    "bus-b pmu"
+                    "quick quick"
+                    "news news";
+            }
+            .grid-rer { grid-row: span 2; }
+            .grid-quick { grid-row: span 2; }
+            .grid-news { grid-row: span 2; }
+        }
+        
+        .grid-rer { grid-area: rer; }
+        .grid-bus-j { grid-area: bus-j; }
+        .grid-bus-h { grid-area: bus-h; }
+        .grid-bus-b { grid-area: bus-b; }
+        .grid-quick { grid-area: quick; }
+        .grid-pmu { grid-area: pmu; }
+        .grid-news { grid-area: news; }
+
+        .card-content::-webkit-scrollbar { width: 4px; }
+        .card-content::-webkit-scrollbar-thumb { background: #4a5568; border-radius: 2px; }
+
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "date-fns/": "https://aistudiocdn.com/date-fns@^4.1.0/",
+    "date-fns": "https://aistudiocdn.com/date-fns@^4.1.0"
+  }
+}
+</script>
+</head>
+<body class="font-sans">
+    <div id="root" class="h-screen w-screen flex flex-col"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
